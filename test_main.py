@@ -23,9 +23,24 @@ def test_complete_task_not_found():
     assert result is False
 
 
+def test_completion_rate_empty():
+    # 업무가 없을 때 0.0을 반환해야 함
+    assert completion_rate([]) == 0.0
+
+
 def test_completion_rate_mixed():
     tasks = []
     add_task(tasks, "업무1")
     add_task(tasks, "업무2")
     complete_task(tasks, "업무1")
     assert completion_rate(tasks) == 50.0
+
+
+def test_list_tasks_only_pending():
+    tasks = []
+    add_task(tasks, "업무A")
+    add_task(tasks, "업무B")
+    complete_task(tasks, "업무A")
+    pending = list_tasks(tasks, only_pending=True)
+    assert len(pending) == 1
+    assert pending[0]["title"] == "업무B"
