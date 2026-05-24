@@ -14,9 +14,16 @@
 python main.py
 ```
 
+## 테스트 실행
+
+```bash
+pytest test_main.py -v
+```
+
 ## 요구사항
 
 - Python 3.8 이상
+- pytest (테스트 실행 시)
 
 ## 라이선스
 
